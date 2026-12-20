@@ -1,5 +1,5 @@
 # Pinned base image (Alpine + bashio). Dependabot proposes updates; bump version in config.yaml after merging.
-FROM ghcr.io/home-assistant/amd64-base:3.22
+FROM ghcr.io/home-assistant/amd64-base:3.24
 
 ARG BUILD_VERSION=dev
 
