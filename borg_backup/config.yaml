@@ -1,5 +1,5 @@
 name: "Borg Backup (home-ops)"
-version: "1.0.0"
+version: "1.0.1"
 slug: "borg_backup"
 description: "Home Assistant backups to a borg repository, with retention and Gatus reporting"
 image: "ghcr.io/afirix/{arch}-ha-borg-backup"

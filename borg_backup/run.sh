@@ -74,6 +74,21 @@ api_ok() {
     [[ "$(jq -r '.result // "error"' <<<"$1")" == "ok" ]]
 }
 
+# ---------------------------------------------------------------- supervisor token
+STEP="supervisor token"
+SUPERVISOR_TOKEN="${SUPERVISOR_TOKEN:-${HASSIO_TOKEN:-}}"
+for f in /run/s6/container_environment/SUPERVISOR_TOKEN /var/run/s6/container_environment/SUPERVISOR_TOKEN; do
+    if [[ -z "$SUPERVISOR_TOKEN" && -r "$f" ]]; then
+        SUPERVISOR_TOKEN="$(cat "$f")"
+    fi
+done
+if [[ -z "$SUPERVISOR_TOKEN" ]]; then
+    # Names only, never values.
+    NAMES="$(env | cut -d= -f1 | grep -i -E 'token|supervisor|hassio' | tr '\n' ' ' || true)"
+    bashio::log.error "No Supervisor token in the environment. Matching variable names: ${NAMES:-none}"
+    die "supervisor token missing"
+fi
+
 # ---------------------------------------------------------------- options
 STEP="read options"
 REPOSITORY="$(opt repository)"
